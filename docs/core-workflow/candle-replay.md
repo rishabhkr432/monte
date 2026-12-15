@@ -9,7 +9,7 @@ before the low. For resting orders, trading latency, or the Quoter and
 Aggressor Actors, use [strategy simulation](build-a-strategy.md) with recorded
 books and trades.
 
-## Run A Backtest
+## Run A Candle Replay
 
 Run from the repo with `PYTHONPATH=src MONTE_CARGO_PROFILE=release`. This
 example downloads January 2024 in UTC. Keep the input file to replay the same
