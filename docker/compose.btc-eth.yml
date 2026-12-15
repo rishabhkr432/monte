@@ -1,0 +1,86 @@
+name: monte-btc-eth
+
+x-recorder: &recorder
+  image: monte-btc-eth:local
+  restart: on-failure
+  stop_grace_period: 45s
+  volumes:
+    - ./btc-eth:/instruments:ro
+    - ${MARKET_DATA_DIR:-../.docker-data/btc-eth/market_data}:/data/market_data
+  environment: &env
+    MARKET_DATA_ROOT: /data/market_data
+    MARKET_DATA_SEGMENT_SPOOL: none
+    SEGMENT_SECONDS: "900"
+
+services:
+  binance-spot:
+    <<: *recorder
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.btc-eth
+    command: ["binance_recorder"]
+    environment:
+      <<: *env
+      BINANCE_CATEGORY: spot
+      MARKET_DATA_RECORDED_INSTRUMENTS: /instruments/binance-spot.json
+
+  binance-perp:
+    <<: *recorder
+    command: ["binance_recorder"]
+    environment:
+      <<: *env
+      BINANCE_CATEGORY: perp
+      MARKET_DATA_RECORDED_INSTRUMENTS: /instruments/binance-perp.json
+
+  bybit-spot:
+    <<: *recorder
+    command: ["bybit_recorder"]
+    environment:
+      <<: *env
+      BYBIT_CATEGORY: spot
+      MARKET_DATA_RECORDED_INSTRUMENTS: /instruments/bybit-spot.json
+
+  bybit-linear:
+    <<: *recorder
+    command: ["bybit_recorder"]
+    environment:
+      <<: *env
+      BYBIT_CATEGORY: linear
+      MARKET_DATA_RECORDED_INSTRUMENTS: /instruments/bybit-linear.json
+
+  okx-spot:
+    <<: *recorder
+    command: ["okx_recorder"]
+    environment:
+      <<: *env
+      OKX_CATEGORY: spot
+      MARKET_DATA_RECORDED_INSTRUMENTS: /instruments/okx-spot.json
+
+  okx-swap:
+    <<: *recorder
+    command: ["okx_recorder"]
+    environment:
+      <<: *env
+      OKX_CATEGORY: swap
+      MARKET_DATA_RECORDED_INSTRUMENTS: /instruments/okx-swap.json
+
+  coinbase:
+    <<: *recorder
+    command: ["coinbase_recorder"]
+    environment:
+      <<: *env
+      MARKET_DATA_RECORDED_INSTRUMENTS: /instruments/coinbase.json
+
+  hyperliquid:
+    <<: *recorder
+    command: ["hyperliquid_recorder"]
+    environment:
+      <<: *env
+      MARKET_DATA_RECORDED_INSTRUMENTS: /instruments/hyperliquid.json
+
+  lighter:
+    <<: *recorder
+    command: ["lighter_recorder"]
+    environment:
+      <<: *env
+      MARKET_DATA_RECORDED_INSTRUMENTS: /instruments/lighter.json

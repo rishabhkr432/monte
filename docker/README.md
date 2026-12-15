@@ -4,7 +4,38 @@
 
 This directory provides an optional, self-contained Docker Compose sandbox for trying out live multi-venue market-data recording and **LiveViewer** on a laptop with no cloud server, Postgres database, or API keys.
 
-## What It Runs
+## BTC and ETH recording
+
+For standalone public market data, run these commands from the repository root.
+
+```sh
+docker compose -f docker/compose.btc-eth.yml build
+docker compose -f docker/compose.btc-eth.yml up -d
+docker compose -f docker/compose.btc-eth.yml logs --tail 20
+```
+
+The nine services write 19 markets to `.docker-data/btc-eth/market_data`
+by default. Set `MARKET_DATA_DIR` to an absolute path to change the destination.
+This stack runs without API keys, NATS or LiveViewer.
+
+| Venue | Spot | Perpetuals |
+| --- | --- | --- |
+| Binance, Bybit, OKX | BTC/USDT, ETH/USDT | BTC and ETH against USDT |
+| Coinbase | BTC/USD, ETH/USD | — |
+| Hyperliquid | — | BTC, ETH |
+| Lighter | ETH/USDC (2048) | BTC (1), ETH (0) |
+
+Check that all 19 markets are writing before counting complete windows.
+Segments rotate every 15 minutes on UTC quarter hours. For two full windows,
+keep recording from before a quarter hour until just after the boundary
+30 minutes later. Startup and shutdown can produce extra partial segments.
+Check logs for disconnects and restarts, which can leave gaps.
+
+```sh
+docker compose -f docker/compose.btc-eth.yml down
+```
+
+## What the MON sandbox runs
 
 - **`nats`** — Local Core NATS bus (`127.0.0.1:4222`, monitoring on `127.0.0.1:8222`)
 - **`coinbase-recorder`** — `COINBASE.MONUSD`

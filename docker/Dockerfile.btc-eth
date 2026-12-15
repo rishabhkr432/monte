@@ -1,0 +1,11 @@
+FROM rust:1.95-bookworm AS builder
+WORKDIR /workspace
+COPY Cargo.toml Cargo.lock rust-toolchain.toml ./
+COPY crates ./crates
+RUN cargo build --locked --release -p monte-market-data-recorder \
+    --bin binance_recorder --bin bybit_recorder --bin okx_recorder \
+    --bin coinbase_recorder --bin hyperliquid_recorder --bin lighter_recorder
+
+FROM debian:bookworm-slim
+COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+COPY --from=builder /workspace/target/release/*_recorder /usr/local/bin/

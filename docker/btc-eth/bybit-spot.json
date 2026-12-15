@@ -1,0 +1,6 @@
+{
+  "instruments": [
+    {"category": "spot", "symbol": "BTCUSDT"},
+    {"category": "spot", "symbol": "ETHUSDT"}
+  ]
+}

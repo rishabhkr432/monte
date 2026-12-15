@@ -1,0 +1,6 @@
+{
+  "instruments": [
+    {"category": "perp", "symbol": "BTCUSDT"},
+    {"category": "perp", "symbol": "ETHUSDT"}
+  ]
+}

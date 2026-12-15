@@ -1,0 +1,6 @@
+{
+  "instruments": [
+    {"category": "linear", "symbol": "BTCUSDT"},
+    {"category": "linear", "symbol": "ETHUSDT"}
+  ]
+}

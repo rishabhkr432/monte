@@ -1,0 +1,6 @@
+{
+  "instruments": [
+    {"coin": "BTC"},
+    {"coin": "ETH"}
+  ]
+}

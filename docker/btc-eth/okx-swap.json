@@ -1,0 +1,6 @@
+{
+  "instruments": [
+    {"inst_id": "BTC-USDT-SWAP"},
+    {"inst_id": "ETH-USDT-SWAP"}
+  ]
+}

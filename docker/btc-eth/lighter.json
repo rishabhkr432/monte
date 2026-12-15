@@ -1,0 +1,7 @@
+{
+  "instruments": [
+    {"market_index": 1},
+    {"market_index": 0},
+    {"market_index": 2048}
+  ]
+}
